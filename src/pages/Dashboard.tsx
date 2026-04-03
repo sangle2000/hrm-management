@@ -92,7 +92,7 @@ const Dashboard: React.FC = () => {
             <Clock size={18} className="text-secondary" />
           </div>
           <ul className="activity-list">
-            {employees?.slice(0, 4).map((emp, i) => (
+            {employees?.slice(0, 4).map((emp) => (
               <li key={emp.id} className="activity-item">
                 <div className="avatar-small">
                   {emp.firstName[0]}{emp.lastName[0]}

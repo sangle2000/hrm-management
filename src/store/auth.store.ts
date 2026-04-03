@@ -11,10 +11,10 @@ interface AuthStore {
 export const useAuthStore = create<AuthStore>((set) => ({
   user: {
     id: 'ADMIN_01',
-    name: 'Admin PTIT',
-    email: 'admin@ptit.edu.vn',
+    name: 'Admin Rikkei',
+    email: 'admin@rikkeisoft.com',
     role: 'admin',
-    avatar: 'https://ui-avatars.com/api/?name=Admin+PTIT&background=2563eb&color=fff'
+    avatar: 'https://ui-avatars.com/api/?name=Admin+Rikkei&background=2563eb&color=fff'
   } as User,
   isAuthenticated: true,
   login: (user: User) => set({ user, isAuthenticated: true }),

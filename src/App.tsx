@@ -52,7 +52,6 @@ function App() {
               <Route path="new" element={<EmployeeForm />} />
               <Route path="edit/:id" element={<EmployeeForm />} />
             </Route>
-            <Route path="departments" element={<div>Coming Soon...</div>} />
           </Route>
 
           {/* Public Routes */}

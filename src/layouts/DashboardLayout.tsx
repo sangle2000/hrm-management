@@ -12,11 +12,6 @@ const DashboardLayout: React.FC = () => {
             <h2>Welcome back, Admin!</h2>
             <p>Here's what's happening in your organization today.</p>
           </div>
-          <div className="topbar-right">
-            <button className="primary-btn">
-              Download Report
-            </button>
-          </div>
         </header>
         <div className="content-container">
           <Outlet />

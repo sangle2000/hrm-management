@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Users, UserPlus, LogOut, Briefcase } from 'lucide-react';
+import { LayoutDashboard, Users, UserPlus, LogOut } from 'lucide-react';
 import { useAuthStore } from '../store/auth.store.ts';
 
 const Sidebar: React.FC = () => {
@@ -10,14 +10,13 @@ const Sidebar: React.FC = () => {
     { icon: <LayoutDashboard size={20} />, label: 'Dashboard', path: '/', end: true },
     { icon: <Users size={20} />, label: 'Employees', path: '/employees', end: true },
     { icon: <UserPlus size={20} />, label: 'Add Employee', path: '/employees/new' },
-    { icon: <Briefcase size={20} />, label: 'Departments', path: '/departments' },
   ];
 
   return (
     <aside className="sidebar">
       <div className="sidebar-logo">
-        <div className="logo-icon">PT</div>
-        <h1>PTIT HRM</h1>
+        <div className="logo-icon">RK</div>
+        <h1>Rikkei HRM</h1>
       </div>
       
       <nav className="sidebar-nav">

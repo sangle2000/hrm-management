@@ -2,29 +2,43 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import Button from './Button';
 
-describe('Button Component', () => {
+describe('Button component', () => {
   it('renders children correctly', () => {
-    render(<Button>Click Me</Button>);
-    expect(screen.getByText('Click Me')).toBeDefined();
+    render(<Button>Click me</Button>);
+    expect(screen.getByText('Click me')).toBeInTheDocument();
   });
 
   it('handles click events', () => {
     const handleClick = vi.fn();
-    render(<Button onClick={handleClick}>Post</Button>);
+    render(<Button onClick={handleClick}>Click me</Button>);
     
-    fireEvent.click(screen.getByText('Post'));
+    fireEvent.click(screen.getByText('Click me'));
     expect(handleClick).toHaveBeenCalledTimes(1);
   });
 
-  it('is disabled when isLoading is true', () => {
-    render(<Button isLoading={true}>Submit</Button>);
+  it('renders in loading state and is disabled', () => {
+    render(<Button isLoading>Click me</Button>);
+    
+    // Check for loader (based on span tag in Button.tsx)
     const button = screen.getByRole('button');
-    expect(button.closest('button')?.disabled).toBe(true);
+    expect(button).toBeDisabled();
+    expect(button.querySelector('.loader')).toBeInTheDocument();
+    expect(screen.queryByText('Click me')).not.toBeInTheDocument();
   });
 
+  it('should be disabled when the disabled prop is true', () => {
+    render(<Button disabled>Disabled Button</Button>);
+    expect(screen.getByRole('button')).toBeDisabled();
+  });
+  
   it('applies the correct variant class', () => {
-    const { container } = render(<Button variant="danger">Delete</Button>);
-    const button = container.querySelector('button');
-    expect(button?.className).toContain('btn-danger');
+    const { rerender } = render(<Button variant="primary">Primary</Button>);
+    expect(screen.getByRole('button')).toHaveClass('btn-primary');
+    
+    rerender(<Button variant="danger">Danger</Button>);
+    expect(screen.getByRole('button')).toHaveClass('btn-danger');
+    
+    rerender(<Button variant="secondary">Secondary</Button>);
+    expect(screen.getByRole('button')).toHaveClass('btn-secondary');
   });
 });
